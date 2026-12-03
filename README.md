@@ -67,9 +67,14 @@ Simply run this command to install the bundle:
 brew bundle install
 ```
 
-Alternatively, I can bundle install from a Brewfile hosted on my GitHub, without creating a local copy:
+To install from the Brewfile on GitHub without keeping a local checkout, download it to a temporary file:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ohong/new-machine-setup/blob/master/Brewfile | brew bundle --file=-
+(
+  brewfile=$(mktemp) || exit 1
+  trap 'rm -f "$brewfile"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/ohong/new-machine-setup/master/Brewfile -o "$brewfile" &&
+    brew bundle install --file="$brewfile"
+)
 ```
 
 ### GitHub & SSH
