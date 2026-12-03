@@ -69,7 +69,12 @@ brew bundle install
 
 Alternatively, I can bundle install from a Brewfile hosted on my GitHub, without creating a local copy:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ohong/new-machine-setup/blob/master/Brewfile | brew bundle --file=-
+(
+  brewfile=$(mktemp) || exit 1
+  trap 'rm -f "$brewfile"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/ohong/new-machine-setup/master/Brewfile -o "$brewfile" &&
+    brew bundle install --file="$brewfile"
+)
 ```
 
 ### GitHub & SSH
